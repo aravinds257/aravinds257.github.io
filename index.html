@@ -18,621 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="style.css" />
+
   <!-- Google AdSense Placeholder (Insert your ca-pub-XXXXXXXXXX once approved) -->
   <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
-
-  <style>
-    :root {
-      --bg: #08090d;
-      --bg-elevated: #0f1118;
-      --surface: #141722;
-      --surface-hover: #1c2030;
-      --surface-border: #23283b;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-glow: rgba(99, 102, 241, 0.18);
-      --cyan: #06b6d4;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --radius: 14px;
-      --radius-sm: 8px;
-      --max-width: 1180px;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* Ambient Background Gradients */
-    .ambient-glow {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1000px;
-      height: 450px;
-      background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.12) 0%, rgba(6, 182, 212, 0.05) 45%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    /* ── HEADER / NAV ── */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8, 9, 13, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--surface-border);
-    }
-    .nav-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      color: #fff;
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
-    .brand-text span { color: var(--cyan); }
-
-    .nav-items {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-    .nav-items a:hover { color: var(--text); }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      color: var(--emerald);
-      padding: 5px 12px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      font-family: var(--font-mono);
-    }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--emerald);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--emerald);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    /* ── CONTAINER ── */
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      padding: 70px 0 40px;
-      text-align: center;
-    }
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      padding: 6px 16px;
-      border-radius: 99px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--cyan);
-      margin-bottom: 22px;
-    }
-    .hero h1 {
-      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-    }
-    .gradient-text {
-      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .highlight-text {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 34px;
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      line-height: 1.65;
-    }
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 20px var(--accent-glow);
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-    }
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--surface-border);
-      color: var(--text);
-    }
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--text-dim);
-      transform: translateY(-2px);
-    }
-
-    /* ── AD BANNER SLOTS ── */
-    .ad-wrapper {
-      margin: 32px 0 48px;
-    }
-    .ad-box {
-      background: var(--bg-elevated);
-      border: 1px dashed var(--surface-border);
-      border-radius: var(--radius);
-      padding: 18px 24px;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.82rem;
-      font-family: var(--font-mono);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .ad-box span { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
-
-    /* ── SECTION HEADERS ── */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--surface-border);
-      padding-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .section-title-wrap h2 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title-wrap p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
-    /* ── SEARCH & FILTER CONTROLS ── */
-    .filter-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-    .category-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .filter-pill {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      color: var(--text-muted);
-      padding: 7px 16px;
-      border-radius: 99px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-pill:hover, .filter-pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .search-input-wrap {
-      position: relative;
-      min-width: 260px;
-    }
-    .search-input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius-sm);
-      padding: 9px 14px 9px 36px;
-      color: var(--text);
-      font-size: 0.88rem;
-      outline: none;
-      font-family: inherit;
-      transition: border-color 0.2s;
-    }
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-dim);
-      font-size: 0.9rem;
-      pointer-events: none;
-    }
-
-    /* ── APPS & TOOLS GRID (stayingahead inspired) ── */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 22px;
-      margin-bottom: 56px;
-    }
-    .tool-card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-    .tool-card:hover {
-      background: var(--surface-hover);
-      border-color: rgba(99, 102, 241, 0.4);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .tool-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .tool-icon-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--surface-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      flex-shrink: 0;
-    }
-    .tool-status-tag {
-      font-size: 0.72rem;
-      font-family: var(--font-mono);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .status-live { background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
-    .status-source { background: rgba(6, 182, 212, 0.15); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.3); }
-
-    .tool-info h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-    .tool-info p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.55;
-    }
-
-    .tool-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: auto;
-    }
-    .tag-badge {
-      background: var(--bg-elevated);
-      color: var(--text-dim);
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-weight: 500;
-      border: 1px solid var(--surface-border);
-    }
-
-    .tool-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .tool-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--cyan);
-      transition: color 0.15s;
-    }
-    .tool-link-btn:hover { color: #fff; }
-    .github-source-link {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-    .github-source-link:hover { color: var(--text); }
-
-    /* ── DISPATCHES / ARTICLES FEED ── */
-    .articles-feed {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 22px;
-      margin-bottom: 56px;
-    }
-    .article-card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: all 0.2s ease;
-    }
-    .article-card:hover {
-      background: var(--surface-hover);
-      border-color: rgba(6, 182, 212, 0.4);
-      transform: translateY(-3px);
-    }
-    .article-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-    }
-    .article-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-    .article-title a:hover { color: var(--cyan); }
-    .article-excerpt {
-      color: var(--text-muted);
-      font-size: 0.87rem;
-      line-height: 1.6;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .article-read-btn {
-      margin-top: auto;
-      padding-top: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--cyan);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* ── PLAYBOOK / QUICK WINS SECTION ── */
-    .playbook-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-bottom: 56px;
-    }
-    .playbook-card {
-      background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elevated) 100%);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .playbook-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .playbook-card p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    /* ── ABOUT & TRUST ── */
-    .about-card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 36px;
-      margin-bottom: 56px;
-      display: grid;
-      grid-template-columns: 1fr 280px;
-      gap: 32px;
-      align-items: center;
-    }
-    .about-text h3 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-    .about-text p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.65;
-      margin-bottom: 12px;
-    }
-    .about-metrics {
-      background: var(--bg-elevated);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius-sm);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .metric-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-    }
-    .metric-label { color: var(--text-muted); }
-    .metric-val { font-weight: 700; font-family: var(--font-mono); color: var(--cyan); }
-
-    /* ── FOOTER & LEGAL ── */
-    footer {
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--surface-border);
-      padding: 48px 0 32px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 36px;
-      margin-bottom: 36px;
-    }
-    .footer-col h4 {
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .footer-col a:hover { color: var(--cyan); }
-    .footer-bottom {
-      border-top: 1px solid var(--surface-border);
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      color: var(--text-dim);
-      font-size: 0.8rem;
-    }
-
-    /* ── MODAL / POLICY VIEWER ── */
-    .legal-section {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 32px;
-      margin-bottom: 48px;
-    }
-    .legal-section h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-    .legal-section p, .legal-section ul {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.65;
-      margin-bottom: 12px;
-    }
-    .legal-section ul { padding-left: 20px; }
-
-    @media (max-width: 840px) {
-      .about-card { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .nav-items { display: none; }
-      .hero { padding: 48px 0 24px; }
-    }
-  </style>
 </head>
 
 <body>
@@ -641,14 +30,14 @@
   <!-- NAVIGATION -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-badge">⚡</div>
         <div class="brand-text">Tech<span>Expose</span></div>
       </a>
       <div class="nav-items">
-        <a href="#apps">Web Apps</a>
-        <a href="#dispatches">Dispatches</a>
-        <a href="#playbooks">Quick Wins</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="apps.html">Web Apps</a>
+        <a href="articles.html">Articles</a>
         <a href="#about">About</a>
         <a href="#privacy">Privacy</a>
         <div class="status-pill">
@@ -659,348 +48,243 @@
     </div>
   </header>
 
-  <div class="container">
+  <main class="main-content">
+    <div class="container">
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-      <div class="hero-kicker">
-        <span>🚀 Signal Over Noise</span>
-        <span>·</span>
-        <span>Developer Hub & Useful Tools</span>
-      </div>
-      <h1 class="gradient-text">
-        Tools, Hacks & Tech Insights<br>
-        <span class="highlight-text">Built to Save Time & Money</span>
-      </h1>
-      <p>
-        A curated dashboard of practical web tools, automation workflows, and unbiased tech & finance dispatches. Created by Aravind to solve real daily friction.
-      </p>
-      <div class="hero-actions">
-        <a href="#apps" class="btn btn-primary">⚡ Explore Live Apps</a>
-        <a href="#dispatches" class="btn btn-secondary">✍️ Read Latest Dispatches</a>
-        <a href="https://github.com/aravinds257" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile ↗</a>
-      </div>
-    </section>
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-kicker">
+          <span>🚀 Signal Over Noise</span>
+          <span>·</span>
+          <span>Developer Hub & Useful Tools</span>
+        </div>
+        <h1 class="gradient-text">
+          Tools, Hacks & Tech Insights<br>
+          <span class="highlight-text">Built to Save Time & Money</span>
+        </h1>
+        <p>
+          A curated dashboard of practical web tools, automation workflows, and unbiased tech & finance dispatches. Created by Aravind in personal time to solve real daily friction.
+        </p>
+        <div class="hero-actions">
+          <a href="apps.html" class="btn btn-primary">⚡ Explore All Apps (8)</a>
+          <a href="articles.html" class="btn btn-secondary">✍️ Browse All Articles</a>
+          <a href="https://github.com/aravinds257" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile ↗</a>
+        </div>
+      </section>
 
-    <!-- AD SLOT 1 (Top Native Banner) -->
-    <div class="ad-wrapper">
-      <div class="ad-box">
-        <span>Advertisement</span>
-        <div>Google AdSense Responsive Unit · Top Placement</div>
-        <!-- Replace below when AdSense is approved:
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        -->
+      <!-- AD SLOT 1 (Top Native Banner) -->
+      <div class="ad-wrapper">
+        <div class="ad-box">
+          <span>Advertisement</span>
+          <div>Google AdSense Responsive Unit · Top Placement</div>
+          <!-- Replace below when AdSense is approved:
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+        </div>
       </div>
+
+      <!-- FEATURED WEB APPS & TOOLS -->
+      <section id="apps">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2>🛠️ Featured Web Apps & Utilities</h2>
+            <p>Hand-crafted web applications ready to use in your browser.</p>
+          </div>
+          <a href="apps.html" class="btn btn-secondary" style="font-size:0.85rem; padding:8px 16px;">
+            View All Apps Directory (8) →
+          </a>
+        </div>
+
+        <!-- SEARCH & FILTER BAR -->
+        <div class="filter-bar">
+          <div class="category-pills">
+            <button class="filter-pill active" onclick="filterCategory('all', this)">All (8)</button>
+            <button class="filter-pill" onclick="filterCategory('productivity', this)">Productivity</button>
+            <button class="filter-pill" onclick="filterCategory('finance', this)">Finance & Property</button>
+            <button class="filter-pill" onclick="filterCategory('utility', this)">Travel & Lifestyle</button>
+          </div>
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="toolSearch" class="search-input" placeholder="Search apps, keywords, tags..." onkeyup="searchTools()" />
+          </div>
+        </div>
+
+        <!-- TOOLS GRID (Rendered via apps.json with instant fallback) -->
+        <div class="tools-grid" id="toolsGrid">
+          <!-- Fallback default cards until JS loads -->
+          <div class="tool-card" data-category="productivity" data-keywords="shiftly shifts schedule work hours calendar roster">
+            <div class="tool-top">
+              <div class="tool-icon-wrap">🔄</div>
+              <span class="tool-status-tag status-live">Live App</span>
+            </div>
+            <div class="tool-info">
+              <h3>Shiftly</h3>
+              <p>Smart shift management and scheduling utility to effortlessly organise and track rotating work shifts without spreadsheet headaches.</p>
+            </div>
+            <div class="tool-tags">
+              <span class="tag-badge">Productivity</span>
+              <span class="tag-badge">Shift Tracker</span>
+            </div>
+            <div class="tool-footer">
+              <a href="https://aravinds257.github.io/shiftly" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
+              <a href="https://github.com/aravinds257/shiftly" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
+            </div>
+          </div>
+
+          <div class="tool-card" data-category="productivity" data-keywords="facebook tools social media automation analysis utility">
+            <div class="tool-top">
+              <div class="tool-icon-wrap">📋</div>
+              <span class="tool-status-tag status-live">Live App</span>
+            </div>
+            <div class="tool-info">
+              <h3>Facebook Tools</h3>
+              <p>A suite of high-efficiency utilities and data extraction helpers to manage social workflows and streamline daily tasks.</p>
+            </div>
+            <div class="tool-tags">
+              <span class="tag-badge">Productivity</span>
+              <span class="tag-badge">Social Helpers</span>
+            </div>
+            <div class="tool-footer">
+              <a href="https://aravinds257.github.io/FacebookTools" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
+              <a href="https://github.com/aravinds257/FacebookTools" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
+            </div>
+          </div>
+
+          <div class="tool-card" data-category="finance" data-keywords="property radar real estate investment buy rent house flats price tracker">
+            <div class="tool-top">
+              <div class="tool-icon-wrap">🏠</div>
+              <span class="tool-status-tag status-live">Live App</span>
+            </div>
+            <div class="tool-info">
+              <h3>Property Radar</h3>
+              <p>Real estate analysis and evaluation tracker designed to compare rental yields, purchase values, and property opportunities.</p>
+            </div>
+            <div class="tool-tags">
+              <span class="tag-badge">Finance</span>
+              <span class="tag-badge">Real Estate</span>
+            </div>
+            <div class="tool-footer">
+              <a href="https://aravinds257.github.io/PropertyRadar" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
+              <a href="https://github.com/aravinds257/PropertyRadar" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AD SLOT 2 (Mid-Content Native Banner) -->
+      <div class="ad-wrapper">
+        <div class="ad-box">
+          <span>Advertisement</span>
+          <div>Google AdSense Responsive Unit · Mid-Section Placement</div>
+          <!-- Replace below when AdSense is approved:
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+        </div>
+      </div>
+
+      <!-- SIGNAL DISPATCHES / ARTICLES FEED -->
+      <section id="dispatches">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2>✍️ Latest Dispatches & Rich Snippets</h2>
+            <p>Live feed from TechExpose Blog — AI insights, cloud analysis, and practical workflows.</p>
+          </div>
+          <a href="articles.html" class="btn btn-secondary" style="font-size:0.85rem; padding:8px 16px;">
+            View All Articles Archive →
+          </a>
+        </div>
+
+        <div class="articles-feed" id="articlesFeed">
+          <div style="grid-column: 1 / -1; text-align:center; padding: 40px 0; color: var(--text-dim);">
+            <p>Fetching latest articles and snippets from TechExpose RSS feed...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK WINS & FRAMEWORKS -->
+      <section id="playbooks">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2>⚡ High-Leverage Frameworks</h2>
+            <p>Actionable principles behind the tools and dispatches on this site.</p>
+          </div>
+        </div>
+
+        <div class="playbook-grid">
+          <div class="playbook-card">
+            <h3>⏱️ Time Arbitrage</h3>
+            <p>Automate anything repeated more than 3 times a week. Small custom web apps like Shiftly or PDF Editor save 40+ hours per year each.</p>
+          </div>
+          <div class="playbook-card">
+            <h3>💰 Value-First Spending</h3>
+            <p>Ruthlessly cut spending on things you don't value to spend extravagantly on things that compound your freedom, health, and knowledge.</p>
+          </div>
+          <div class="playbook-card">
+            <h3>🤖 Practical AI Workflows</h3>
+            <p>Filter out hype. Focus exclusively on AI tools and agentic scripting that directly produce working code, summaries, and faster execution.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about">
+        <div class="about-card">
+          <div class="about-text">
+            <h3>About Aravind & TechExpose</h3>
+            <p>
+              I'm a <strong>Java Backend Developer</strong> based in London, building high-scale distributed systems, data pipelines, and backend architectures.
+            </p>
+            <p>
+              TechExpose is a project I run in my <strong>personal time</strong>. Whenever I encounter recurring friction in daily life — whether tracking work shifts, submitting travel forms, evaluating property yields, or parsing financial data — I write code to solve it, and publish the tools and lessons here for free.
+            </p>
+            <p style="font-size:0.82rem; color:var(--text-dim); margin-top:14px;">
+              <em>Disclaimer: All financial analyses and commentary on this site and its associated blogs are for informational and educational purposes only, and do not constitute financial advice.</em>
+            </p>
+          </div>
+          <div class="about-metrics">
+            <div class="metric-item">
+              <span class="metric-label">Location</span>
+              <span class="metric-val">London, UK</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Focus</span>
+              <span class="metric-val">Personal Projects</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Active Apps</span>
+              <span class="metric-val">8 Public Tools</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Platform</span>
+              <span class="metric-val">Free & Open</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIVACY POLICY SECTION (AdSense Requirement) -->
+      <section id="privacy" class="legal-section">
+        <h3>🔒 Privacy Policy & Advertising Disclosures</h3>
+        <p><em>Last updated: August 2026</em></p>
+        <p>TechExpose ("we", "our", or "this site") respects your privacy. This policy outlines how information is handled across <code>aravinds257.github.io</code> and its associated web tools.</p>
+
+        <p><strong>1. Data Collection & Analytics</strong></p>
+        <p>We do not require user account registration, nor do we directly harvest or sell personally identifiable information. Standard web logging and performance metrics may be collected to ensure site reliability.</p>
+
+        <p><strong>2. Google AdSense & Third-Party Cookies</strong></p>
+        <p>This website uses Google AdSense to serve advertisements. Google uses cookies (such as the DoubleClick cookie) to serve ads based on your visit to this and other websites across the internet. You can opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" style="color:var(--cyan);">Google Ads Settings</a>.</p>
+
+        <p><strong>3. Third-Party Links</strong></p>
+        <p>Our tools and blog feeds link to external services (including Blogger, GitHub, and third-party APIs). We encourage you to review their respective privacy policies.</p>
+
+        <p><strong>4. Contact Information</strong></p>
+        <p>For questions or suggestions regarding this privacy policy, please connect via our <a href="https://github.com/aravinds257" target="_blank" rel="noopener" style="color:var(--cyan);">GitHub Profile</a>.</p>
+      </section>
+
     </div>
-
-    <!-- WEB APPS & TOOLS DIRECTORY -->
-    <section id="apps">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2>🛠️ Live Web Apps & Utilities</h2>
-          <p>Hand-crafted web applications ready to use in your browser.</p>
-        </div>
-      </div>
-
-      <!-- FILTER & SEARCH BAR -->
-      <div class="filter-bar">
-        <div class="category-pills">
-          <button class="filter-pill active" onclick="filterCategory('all', this)">All (8)</button>
-          <button class="filter-pill" onclick="filterCategory('productivity', this)">Productivity</button>
-          <button class="filter-pill" onclick="filterCategory('finance', this)">Finance & Property</button>
-          <button class="filter-pill" onclick="filterCategory('utility', this)">Travel & Lifestyle</button>
-        </div>
-        <div class="search-input-wrap">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="toolSearch" class="search-input" placeholder="Search apps, tags, features..." onkeyup="searchTools()" />
-        </div>
-      </div>
-
-      <!-- TOOLS GRID -->
-      <div class="tools-grid" id="toolsGrid">
-
-        <!-- Shiftly -->
-        <div class="tool-card" data-category="productivity" data-keywords="shiftly shifts schedule work hours calendar roster">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">🔄</div>
-            <span class="tool-status-tag status-live">Live App</span>
-          </div>
-          <div class="tool-info">
-            <h3>Shiftly</h3>
-            <p>Smart shift management and scheduling utility to effortlessly organise and track rotating work shifts without spreadsheet headaches.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Productivity</span>
-            <span class="tag-badge">Shift Tracker</span>
-            <span class="tag-badge">2026</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://aravinds257.github.io/shiftly" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
-            <a href="https://github.com/aravinds257/shiftly" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
-          </div>
-        </div>
-
-        <!-- Facebook Tools -->
-        <div class="tool-card" data-category="productivity" data-keywords="facebook tools social media automation analysis utility">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">📋</div>
-            <span class="tool-status-tag status-live">Live App</span>
-          </div>
-          <div class="tool-info">
-            <h3>Facebook Tools</h3>
-            <p>A suite of high-efficiency utilities and data extraction helpers to manage social workflows and streamline daily tasks.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Productivity</span>
-            <span class="tag-badge">Social Helpers</span>
-            <span class="tag-badge">2026</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://aravinds257.github.io/FacebookTools" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
-            <a href="https://github.com/aravinds257/FacebookTools" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
-          </div>
-        </div>
-
-        <!-- Property Radar -->
-        <div class="tool-card" data-category="finance" data-keywords="property radar real estate investment buy rent house flats price tracker">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">🏠</div>
-            <span class="tool-status-tag status-live">Live App</span>
-          </div>
-          <div class="tool-info">
-            <h3>Property Radar</h3>
-            <p>Real estate analysis and evaluation tracker designed to compare rental yields, purchase values, and property opportunities.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Finance</span>
-            <span class="tag-badge">Real Estate</span>
-            <span class="tag-badge">2026</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://aravinds257.github.io/PropertyRadar" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
-            <a href="https://github.com/aravinds257/PropertyRadar" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
-          </div>
-        </div>
-
-        <!-- Deputy Schedule Watcher -->
-        <div class="tool-card" data-category="productivity" data-keywords="deputy schedule watcher work shifts alerts notification deputy.com">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">📅</div>
-            <span class="tool-status-tag status-live">Live App</span>
-          </div>
-          <div class="tool-info">
-            <h3>Deputy Schedule Watcher</h3>
-            <p>Monitor Deputy work rotas automatically and keep track of schedule changes, roster updates, and shift timings seamlessly.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Productivity</span>
-            <span class="tag-badge">Work Automation</span>
-            <span class="tag-badge">2026</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://aravinds257.github.io/deputy-schedule-watcher" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
-            <a href="https://github.com/aravinds257/deputy-schedule-watcher" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
-          </div>
-        </div>
-
-        <!-- AquaDrop -->
-        <div class="tool-card" data-category="utility" data-keywords="aquadrop water hydration tracker health reminders daily habits">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">💧</div>
-            <span class="tool-status-tag status-live">Live App</span>
-          </div>
-          <div class="tool-info">
-            <h3>AquaDrop</h3>
-            <p>Clean and responsive daily hydration tracker with smart intake calculations and streak habits to keep you healthy.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Health</span>
-            <span class="tag-badge">Daily Habit</span>
-            <span class="tag-badge">2026</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://aravinds257.github.io/aquadrop-app" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
-            <a href="https://github.com/aravinds257/aquadrop-app" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
-          </div>
-        </div>
-
-        <!-- Schengen Visa PDF Editor -->
-        <div class="tool-card" data-category="utility" data-keywords="schengen visa pdf editor travel form fill europe holiday visa">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">🛂</div>
-            <span class="tool-status-tag status-live">Live App</span>
-          </div>
-          <div class="tool-info">
-            <h3>Schengen Visa PDF Editor</h3>
-            <p>In-browser PDF form filler tailored specifically for European Schengen Visa applications. No Adobe Acrobat needed.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Travel</span>
-            <span class="tag-badge">PDF Tool</span>
-            <span class="tag-badge">2026</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://aravinds257.github.io/schengen-visa-pdf-editor" target="_blank" rel="noopener" class="tool-link-btn">Launch App ↗</a>
-            <a href="https://github.com/aravinds257/schengen-visa-pdf-editor" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
-          </div>
-        </div>
-
-        <!-- WealthPlan -->
-        <div class="tool-card" data-category="finance" data-keywords="wealthplan finance stocks savings budget investment planning portfolio">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">📊</div>
-            <span class="tool-status-tag status-source">GitHub Source</span>
-          </div>
-          <div class="tool-info">
-            <h3>WealthPlan</h3>
-            <p>Financial goal modeling and wealth growth planning engine to forecast savings rates, portfolio milestones, and compound gains.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Finance</span>
-            <span class="tag-badge">Investment</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://github.com/aravinds257/WealthPlan" target="_blank" rel="noopener" class="tool-link-btn">View Repository ↗</a>
-            <a href="https://github.com/aravinds257/WealthPlan" target="_blank" rel="noopener" class="github-source-link">GitHub ↗</a>
-          </div>
-        </div>
-
-        <!-- Learn UK Driving -->
-        <div class="tool-card" data-category="utility" data-keywords="learn uk driving dvsa theory test highway code road rules driving license">
-          <div class="tool-top">
-            <div class="tool-icon-wrap">🚗</div>
-            <span class="tool-status-tag status-live">Live App</span>
-          </div>
-          <div class="tool-info">
-            <h3>Learn UK Driving</h3>
-            <p>Comprehensive guide and flashcards covering UK driving theory rules, road signs, practical test strategies, and tips.</p>
-          </div>
-          <div class="tool-tags">
-            <span class="tag-badge">Education</span>
-            <span class="tag-badge">UK Driving</span>
-          </div>
-          <div class="tool-footer">
-            <a href="https://aravinds257.github.io/LearnUKDriving" target="_blank" rel="noopener" class="tool-link-btn">Launch Guide ↗</a>
-            <a href="https://github.com/aravinds257/LearnUKDriving" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- AD SLOT 2 (Mid-Content Native Banner) -->
-    <div class="ad-wrapper">
-      <div class="ad-box">
-        <span>Advertisement</span>
-        <div>Google AdSense Responsive Unit · Mid-Section Placement</div>
-        <!-- Replace below when AdSense is approved:
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        -->
-      </div>
-    </div>
-
-    <!-- SIGNAL DISPATCHES / ARTICLES FEED -->
-    <section id="dispatches">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2>✍️ Tech & Finance Dispatches</h2>
-          <p>Live RSS feed from TechExpose Blog — analysis, AI workflows, and smart spending.</p>
-        </div>
-        <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.85rem; padding:8px 16px;">
-          All Articles on Blogspot ↗
-        </a>
-      </div>
-
-      <div class="articles-feed" id="articlesFeed">
-        <div style="grid-column: 1 / -1; text-align:center; padding: 40px 0; color: var(--text-dim);">
-          <p>Fetching latest articles from TechExpose RSS feed...</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUICK WINS & FRAMEWORKS -->
-    <section id="playbooks">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2>⚡ High-Leverage Frameworks</h2>
-          <p>Actionable principles behind the tools and dispatches on this site.</p>
-        </div>
-      </div>
-
-      <div class="playbook-grid">
-        <div class="playbook-card">
-          <h3>⏱️ Time Arbitrage</h3>
-          <p>Automate anything repeated more than 3 times a week. Small custom web apps like Shiftly or PDF Editor save 40+ hours per year each.</p>
-        </div>
-        <div class="playbook-card">
-          <h3>💰 Value-First Spending</h3>
-          <p>Ruthlessly cut spending on things you don't value to spend extravagantly on things that compound your freedom, health, and knowledge.</p>
-        </div>
-        <div class="playbook-card">
-          <h3>🤖 Practical AI Workflows</h3>
-          <p>Filter out hype. Focus exclusively on AI tools and agentic scripting that directly produce working code, summaries, and faster execution.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about">
-      <div class="about-card">
-        <div class="about-text">
-          <h3>About Aravind & TechExpose</h3>
-          <p>
-            I'm a <strong>Java Backend Developer</strong> based in London, building scalable event-driven systems with Apache NiFi, Kafka, and Spring Boot at Goldman Sachs.
-          </p>
-          <p>
-            TechExpose is my personal laboratory and publishing hub. Whenever I encounter recurring friction in daily life — whether tracking work shifts, submitting travel forms, evaluating property yields, or parsing financial data — I write code to solve it, and publish the tools and lessons here for free.
-          </p>
-          <p style="font-size:0.82rem; color:var(--text-dim); margin-top:14px;">
-            <em>Disclaimer: All financial analyses and commentary on this site and its associated blogs are for informational and educational purposes only, and do not constitute financial advice.</em>
-          </p>
-        </div>
-        <div class="about-metrics">
-          <div class="metric-item">
-            <span class="metric-label">Location</span>
-            <span class="metric-val">London, UK</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Core Stack</span>
-            <span class="metric-val">Java · Kafka · NiFi</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Frontend</span>
-            <span class="metric-val">Web Standards / JS</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Active Apps</span>
-            <span class="metric-val">8 Public Tools</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRIVACY POLICY SECTION (AdSense Requirement) -->
-    <section id="privacy" class="legal-section">
-      <h3>🔒 Privacy Policy & Advertising Disclosures</h3>
-      <p><em>Last updated: August 2026</em></p>
-      <p>TechExpose ("we", "our", or "this site") respects your privacy. This policy outlines how information is handled across <code>aravinds257.github.io</code> and its associated web tools.</p>
-
-      <p><strong>1. Data Collection & Analytics</strong></p>
-      <p>We do not require user account registration, nor do we directly harvest or sell personally identifiable information. Standard web logging and performance metrics may be collected to ensure site reliability.</p>
-
-      <p><strong>2. Google AdSense & Third-Party Cookies</strong></p>
-      <p>This website uses Google AdSense to serve advertisements. Google uses cookies (such as the DoubleClick cookie) to serve ads based on your visit to this and other websites across the internet. You can opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" style="color:var(--cyan);">Google Ads Settings</a>.</p>
-
-      <p><strong>3. Third-Party Links</strong></p>
-      <p>Our tools and blog feeds link to external services (including Blogger, GitHub, and third-party APIs). We encourage you to review their respective privacy policies.</p>
-
-      <p><strong>4. Contact Information</strong></p>
-      <p>For questions or suggestions regarding this privacy policy, please connect via our <a href="https://github.com/aravinds257" target="_blank" rel="noopener" style="color:var(--cyan);">GitHub Profile</a>.</p>
-    </section>
-
-  </div>
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -1018,9 +302,9 @@
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul>
-            <li><a href="#apps">Web Apps</a></li>
-            <li><a href="#dispatches">Dispatches</a></li>
-            <li><a href="#playbooks">Quick Wins</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="apps.html">Web Apps Directory</a></li>
+            <li><a href="articles.html">Articles & Dispatches</a></li>
             <li><a href="#about">About Builder</a></li>
             <li><a href="#privacy">Privacy Policy</a></li>
           </ul>
@@ -1035,71 +319,51 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 TechExpose · Created by Aravind. All rights reserved.</div>
+        <div>© 2026 TechExpose · Created by Aravind in personal time. All rights reserved.</div>
         <div>Hosted on GitHub Pages · AdSense Ready</div>
       </div>
     </div>
   </footer>
 
-  <!-- CLIENT-SIDE SCRIPTING: RSS & FILTERING -->
+  <!-- SCRIPT -->
   <script>
-    // RSS Feed Fetcher using public reliable CORS proxy
-    const BLOG_RSS = 'https://www.blogger.com/feeds/377092549844514951/posts/default?alt=rss&max-results=6';
-    const CORS_API = 'https://api.allorigins.win/get?url=' + encodeURIComponent(BLOG_RSS);
+    // Load Apps from apps.json
+    let allAppsData = [];
 
-    function stripHtmlTags(html) {
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      return doc.body.textContent || "";
-    }
-
-    function formatPubDate(rawDate) {
-      if (!rawDate) return '';
-      const d = new Date(rawDate);
-      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    }
-
-    async function fetchDispatches() {
-      const container = document.getElementById('articlesFeed');
+    async function loadApps() {
       try {
-        const response = await fetch(CORS_API);
-        const json = await response.json();
-        const parser = new DOMParser();
-        const xml = parser.parseFromString(json.contents, 'text/xml');
-        const items = xml.querySelectorAll('item');
-
-        if (!items || items.length === 0) {
-          throw new Error('No articles found');
+        const res = await fetch('apps.json');
+        if (res.ok) {
+          allAppsData = await res.json();
+          renderApps(allAppsData);
         }
-
-        container.innerHTML = '';
-        items.forEach(item => {
-          const title = item.querySelector('title')?.textContent || 'Untitled Post';
-          const link = item.querySelector('link')?.textContent || '#';
-          const pubDate = item.querySelector('pubDate')?.textContent || '';
-          const desc = item.querySelector('description')?.textContent || '';
-          const cleanDesc = stripHtmlTags(desc).trim().slice(0, 150) + '...';
-
-          const card = document.createElement('div');
-          card.className = 'article-card';
-          card.innerHTML = `
-            <div class="article-meta">
-              <span>${formatPubDate(pubDate)}</span>
-              <span style="color:var(--cyan)">TechExpose</span>
-            </div>
-            <h3 class="article-title"><a href="${link}" target="_blank" rel="noopener">${title}</a></h3>
-            <p class="article-excerpt">${cleanDesc}</p>
-            <a href="${link}" target="_blank" rel="noopener" class="article-read-btn">Read full dispatch →</a>
-          `;
-          container.appendChild(card);
-        });
-      } catch (err) {
-        container.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align:center; padding: 30px; background:var(--surface); border-radius:var(--radius); border:1px solid var(--surface-border);">
-            <p style="color:var(--text-muted); margin-bottom:12px;">Articles are published regularly on the TechExpose blog.</p>
-            <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.85rem;">Browse on Blogspot ↗</a>
-          </div>
-        `;
+      } catch (e) {
+        console.log("Using static apps fallback");
       }
+    }
+
+    function renderApps(apps) {
+      const grid = document.getElementById('toolsGrid');
+      if (!grid) return;
+      grid.innerHTML = apps.map(app => `
+        <div class="tool-card" data-category="${app.category}" data-keywords="${app.name.toLowerCase()} ${app.tags.join(' ').toLowerCase()} ${app.description.toLowerCase()}">
+          <div class="tool-top">
+            <div class="tool-icon-wrap">${app.icon}</div>
+            <span class="tool-status-tag ${app.status === 'live' ? 'status-live' : 'status-source'}">${app.statusLabel}</span>
+          </div>
+          <div class="tool-info">
+            <h3>${app.name}</h3>
+            <p>${app.description}</p>
+          </div>
+          <div class="tool-tags">
+            ${app.tags.map(t => `<span class="tag-badge">${t}</span>`).join('')}
+          </div>
+          <div class="tool-footer">
+            <a href="${app.liveUrl}" target="_blank" rel="noopener" class="tool-link-btn">${app.status === 'live' ? 'Launch App ↗' : 'View Repository ↗'}</a>
+            ${app.sourceUrl ? `<a href="${app.sourceUrl}" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>` : ''}
+          </div>
+        </div>
+      `).join('');
     }
 
     // Category Filter
@@ -1131,7 +395,65 @@
       });
     }
 
-    // Initialize
+    // RSS Feed Fetcher & Snippet Extraction
+    const BLOG_RSS = 'https://www.blogger.com/feeds/377092549844514951/posts/default?alt=rss&max-results=6';
+    const CORS_API = 'https://api.allorigins.win/get?url=' + encodeURIComponent(BLOG_RSS);
+
+    function stripHtmlTags(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      return doc.body.textContent || "";
+    }
+
+    function formatPubDate(rawDate) {
+      if (!rawDate) return '';
+      const d = new Date(rawDate);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    async function fetchDispatches() {
+      const container = document.getElementById('articlesFeed');
+      try {
+        const response = await fetch(CORS_API);
+        const json = await response.json();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(json.contents, 'text/xml');
+        const items = xml.querySelectorAll('item');
+
+        if (!items || items.length === 0) throw new Error('No articles');
+
+        container.innerHTML = '';
+        items.forEach(item => {
+          const title = item.querySelector('title')?.textContent || 'Untitled Post';
+          const link = item.querySelector('link')?.textContent || '#';
+          const pubDate = item.querySelector('pubDate')?.textContent || '';
+          const desc = item.querySelector('description')?.textContent || '';
+          const cleanDesc = stripHtmlTags(desc).replace(/\\s+/g, ' ').trim().slice(0, 180) + '...';
+
+          const card = document.createElement('div');
+          card.className = 'article-card';
+          card.innerHTML = `
+            <div class="article-meta">
+              <span>${formatPubDate(pubDate)}</span>
+              <span style="color:var(--cyan)">TechExpose</span>
+            </div>
+            <h3 class="article-title"><a href="${link}" target="_blank" rel="noopener">${title}</a></h3>
+            <p class="article-excerpt">${cleanDesc}</p>
+            <a href="${link}" target="_blank" rel="noopener" class="article-read-btn">Read full dispatch →</a>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding: 30px; background:var(--surface); border-radius:var(--radius); border:1px solid var(--surface-border);">
+            <p style="color:var(--text-muted); margin-bottom:12px;">Articles are published regularly on the TechExpose blog.</p>
+            <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:0.85rem;">Browse on Blogspot ↗</a>
+          </div>
+        `;
+      }
+    }
+
+    // Init
+    loadApps();
     fetchDispatches();
   </script>
 </body>

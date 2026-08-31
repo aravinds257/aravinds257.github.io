@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Apps & Tools Directory — TechExpose</title>
+  <meta name="description" content="Explore practical web applications, shift schedulers, property evaluation tools, visa PDF editors, and productivity utilities built by Aravind." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Web Apps & Tools Directory — TechExpose" />
+  <meta property="og:description" content="Explore practical web apps and tools built by Aravind." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aravinds257.github.io/apps.html" />
+  <meta name="theme-color" content="#08090d" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google AdSense Placeholder -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+
+<body>
+  <div class="ambient-glow"></div>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">⚡</div>
+        <div class="brand-text">Tech<span>Expose</span></div>
+      </a>
+      <div class="nav-items">
+        <a href="index.html">Home</a>
+        <a href="apps.html" class="active">Web Apps</a>
+        <a href="articles.html">Articles</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#privacy">Privacy</a>
+        <div class="status-pill">
+          <div class="status-dot"></div>
+          <span>8 Tools Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- PAGE HEADER -->
+      <section class="page-header">
+        <div class="hero-kicker">
+          <span>🛠️ Public Utilities & Web Apps</span>
+        </div>
+        <h1 class="gradient-text">Web Apps Directory</h1>
+        <p>
+          A comprehensive suite of lightweight web applications created in personal time. No sign-up required, built on open web standards, and designed for speed.
+        </p>
+      </section>
+
+      <!-- AD SLOT (Top) -->
+      <div class="ad-wrapper">
+        <div class="ad-box">
+          <span>Advertisement</span>
+          <div>Google AdSense Responsive Unit · Directory Top</div>
+          <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+        </div>
+      </div>
+
+      <!-- FILTER & SEARCH BAR -->
+      <div class="filter-bar">
+        <div class="category-pills">
+          <button class="filter-pill active" onclick="filterCategory('all', this)">All (8)</button>
+          <button class="filter-pill" onclick="filterCategory('productivity', this)">Productivity (3)</button>
+          <button class="filter-pill" onclick="filterCategory('finance', this)">Finance & Property (2)</button>
+          <button class="filter-pill" onclick="filterCategory('utility', this)">Travel & Lifestyle (3)</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="toolSearch" class="search-input" placeholder="Search by name, keyword, or tag..." onkeyup="searchTools()" />
+        </div>
+      </div>
+
+      <!-- TOOLS GRID -->
+      <div class="tools-grid" id="toolsGrid">
+        <!-- Rendered dynamically from apps.json with static fallback -->
+      </div>
+
+      <!-- AD SLOT (Bottom) -->
+      <div class="ad-wrapper">
+        <div class="ad-box">
+          <span>Advertisement</span>
+          <div>Google AdSense Responsive Unit · Directory Bottom</div>
+          <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+        </div>
+      </div>
+
+      <!-- HOW TO ADD APPS EXPLANATION BOX -->
+      <div class="playbook-card" style="margin-bottom: 48px;">
+        <h3>💡 Adding New Apps to TechExpose</h3>
+        <p>
+          This directory is powered by a central configuration file (<code>apps.json</code>). Whenever a new web app or tool is built, adding a short entry to <code>apps.json</code> instantly updates this directory, filters, and the homepage without modifying any HTML.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:12px;">
+            <div class="brand-badge">⚡</div>
+            <div class="brand-text">Tech<span>Expose</span></div>
+          </div>
+          <p style="color:var(--text-dim); max-width:320px; font-size:0.85rem; line-height:1.6;">
+            A unified directory of web tools and personal projects. Free to use.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="apps.html">Web Apps Directory</a></li>
+            <li><a href="articles.html">Articles & Dispatches</a></li>
+            <li><a href="index.html#privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://github.com/aravinds257" target="_blank" rel="noopener">GitHub (aravinds257)</a></li>
+            <li><a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener">TechExpose Blog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 TechExpose · Created by Aravind in personal time.</div>
+        <div>Hosted on GitHub Pages</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let allApps = [];
+
+    async function initApps() {
+      try {
+        const res = await fetch('apps.json');
+        if (res.ok) {
+          allApps = await res.json();
+        } else {
+          throw new Error('Fallback');
+        }
+      } catch (e) {
+        allApps = [
+          { "name": "Shiftly", "icon": "🔄", "description": "Smart shift management and scheduling utility.", "category": "productivity", "status": "live", "statusLabel": "Live App", "tags": ["Productivity", "Shift Tracker"], "liveUrl": "https://aravinds257.github.io/shiftly", "sourceUrl": "https://github.com/aravinds257/shiftly" },
+          { "name": "Facebook Tools", "icon": "📋", "description": "Utilities to manage social workflows and daily tasks.", "category": "productivity", "status": "live", "statusLabel": "Live App", "tags": ["Productivity", "Social Helpers"], "liveUrl": "https://aravinds257.github.io/FacebookTools", "sourceUrl": "https://github.com/aravinds257/FacebookTools" },
+          { "name": "Property Radar", "icon": "🏠", "description": "Real estate analysis and evaluation tracker.", "category": "finance", "status": "live", "statusLabel": "Live App", "tags": ["Finance", "Real Estate"], "liveUrl": "https://aravinds257.github.io/PropertyRadar", "sourceUrl": "https://github.com/aravinds257/PropertyRadar" },
+          { "name": "Deputy Schedule Watcher", "icon": "📅", "description": "Monitor Deputy work rotas automatically.", "category": "productivity", "status": "live", "statusLabel": "Live App", "tags": ["Productivity", "Automation"], "liveUrl": "https://aravinds257.github.io/deputy-schedule-watcher", "sourceUrl": "https://github.com/aravinds257/deputy-schedule-watcher" },
+          { "name": "AquaDrop", "icon": "💧", "description": "Daily hydration tracker with smart intake calculations.", "category": "utility", "status": "live", "statusLabel": "Live App", "tags": ["Health", "Daily Habit"], "liveUrl": "https://aravinds257.github.io/aquadrop-app", "sourceUrl": "https://github.com/aravinds257/aquadrop-app" },
+          { "name": "Schengen Visa PDF Editor", "icon": "🛂", "description": "In-browser PDF form filler for Schengen visas.", "category": "utility", "status": "live", "statusLabel": "Live App", "tags": ["Travel", "PDF Tool"], "liveUrl": "https://aravinds257.github.io/schengen-visa-pdf-editor", "sourceUrl": "https://github.com/aravinds257/schengen-visa-pdf-editor" },
+          { "name": "WealthPlan", "icon": "📊", "description": "Financial goal modeling and wealth growth planning.", "category": "finance", "status": "source", "statusLabel": "GitHub Source", "tags": ["Finance", "Investment"], "liveUrl": "https://github.com/aravinds257/WealthPlan", "sourceUrl": "https://github.com/aravinds257/WealthPlan" },
+          { "name": "Learn UK Driving", "icon": "🚗", "description": "Guide and flashcards covering UK driving theory rules.", "category": "utility", "status": "live", "statusLabel": "Live App", "tags": ["Education", "UK Driving"], "liveUrl": "https://aravinds257.github.io/LearnUKDriving", "sourceUrl": "https://github.com/aravinds257/LearnUKDriving" }
+        ];
+      }
+      renderTools(allApps);
+    }
+
+    function renderTools(items) {
+      const grid = document.getElementById('toolsGrid');
+      grid.innerHTML = items.map(app => `
+        <div class="tool-card" data-category="${app.category}" data-keywords="${app.name.toLowerCase()} ${app.tags.join(' ').toLowerCase()} ${app.description.toLowerCase()}">
+          <div class="tool-top">
+            <div class="tool-icon-wrap">${app.icon}</div>
+            <span class="tool-status-tag ${app.status === 'live' ? 'status-live' : 'status-source'}">${app.statusLabel}</span>
+          </div>
+          <div class="tool-info">
+            <h3>${app.name}</h3>
+            <p>${app.description}</p>
+          </div>
+          <div class="tool-tags">
+            ${app.tags.map(t => `<span class="tag-badge">${t}</span>`).join('')}
+          </div>
+          <div class="tool-footer">
+            <a href="${app.liveUrl}" target="_blank" rel="noopener" class="tool-link-btn">${app.status === 'live' ? 'Launch App ↗' : 'View Repository ↗'}</a>
+            ${app.sourceUrl ? `<a href="${app.sourceUrl}" target="_blank" rel="noopener" class="github-source-link">Code ↗</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.tool-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-category') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function searchTools() {
+      const q = document.getElementById('toolSearch').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.tool-card');
+      cards.forEach(card => {
+        const text = (card.innerText + " " + (card.getAttribute('data-keywords') || '')).toLowerCase();
+        if (!q || text.includes(q)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    initApps();
+  </script>
+</body>
+</html>

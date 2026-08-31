@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles & Dispatches — TechExpose</title>
+  <meta name="description" content="Read curated tech dispatches, AI tool analysis, and finance insights from the TechExpose blog." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Articles & Dispatches — TechExpose" />
+  <meta property="og:description" content="Read tech dispatches, AI tool analysis, and finance insights by Aravind." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aravinds257.github.io/articles.html" />
+  <meta name="theme-color" content="#08090d" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google AdSense Placeholder -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+
+<body>
+  <div class="ambient-glow"></div>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">⚡</div>
+        <div class="brand-text">Tech<span>Expose</span></div>
+      </a>
+      <div class="nav-items">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Web Apps</a>
+        <a href="articles.html" class="active">Articles</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#privacy">Privacy</a>
+        <div class="status-pill">
+          <div class="status-dot"></div>
+          <span>8 Tools Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- PAGE HEADER -->
+      <section class="page-header">
+        <div class="hero-kicker">
+          <span>✍️ Tech & Finance Dispatches</span>
+        </div>
+        <h1 class="gradient-text">Articles & Analysis</h1>
+        <p>
+          In-depth breakdowns on AI agents, cloud architecture, smart financial choices, and practical automation tools — published regularly on the TechExpose blog.
+        </p>
+      </section>
+
+      <!-- AD SLOT (Top) -->
+      <div class="ad-wrapper">
+        <div class="ad-box">
+          <span>Advertisement</span>
+          <div>Google AdSense Responsive Unit · Articles Archive Top</div>
+          <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+        </div>
+      </div>
+
+      <!-- SEARCH BAR -->
+      <div class="filter-bar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:0.9rem; font-weight:600; color:var(--text-muted);" id="articleCountLabel">Showing latest dispatches</span>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="articleSearch" class="search-input" placeholder="Search articles by title or keyword..." onkeyup="searchArticles()" />
+        </div>
+      </div>
+
+      <!-- ARTICLES GRID -->
+      <div class="articles-feed" id="fullArticlesFeed" style="margin-bottom: 40px;">
+        <div style="grid-column: 1 / -1; text-align:center; padding: 40px 0; color: var(--text-dim);">
+          <p>Fetching full article stream and rich snippets from Blogger RSS...</p>
+        </div>
+      </div>
+
+      <!-- AD SLOT (Bottom) -->
+      <div class="ad-wrapper">
+        <div class="ad-box">
+          <span>Advertisement</span>
+          <div>Google AdSense Responsive Unit · Articles Archive Bottom</div>
+          <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:12px;">
+            <div class="brand-badge">⚡</div>
+            <div class="brand-text">Tech<span>Expose</span></div>
+          </div>
+          <p style="color:var(--text-dim); max-width:320px; font-size:0.85rem; line-height:1.6;">
+            A unified hub for practical web apps, productivity tools, and tech & finance dispatches. Built in London.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="apps.html">Web Apps Directory</a></li>
+            <li><a href="articles.html">Articles & Dispatches</a></li>
+            <li><a href="index.html#privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://github.com/aravinds257" target="_blank" rel="noopener">GitHub (aravinds257)</a></li>
+            <li><a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener">TechExpose Blog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 TechExpose · Created by Aravind in personal time.</div>
+        <div>Hosted on GitHub Pages</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BLOG_RSS = 'https://www.blogger.com/feeds/377092549844514951/posts/default?alt=rss&max-results=25';
+    const CORS_API = 'https://api.allorigins.win/get?url=' + encodeURIComponent(BLOG_RSS);
+
+    let allArticles = [];
+
+    function stripHtmlTags(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      return doc.body.textContent || "";
+    }
+
+    function formatPubDate(rawDate) {
+      if (!rawDate) return '';
+      const d = new Date(rawDate);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function estimateReadingTime(text) {
+      const words = text.trim().split(/\\s+/).length;
+      const mins = Math.max(1, Math.round(words / 150));
+      return `${mins} min read`;
+    }
+
+    async function loadFullFeed() {
+      const container = document.getElementById('fullArticlesFeed');
+      try {
+        const res = await fetch(CORS_API);
+        const json = await res.json();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(json.contents, 'text/xml');
+        const items = xml.querySelectorAll('item');
+
+        if (!items || items.length === 0) throw new Error('No articles found');
+
+        allArticles = [];
+        items.forEach(item => {
+          const title = item.querySelector('title')?.textContent || 'Untitled Post';
+          const link = item.querySelector('link')?.textContent || '#';
+          const pubDate = item.querySelector('pubDate')?.textContent || '';
+          const desc = item.querySelector('description')?.textContent || '';
+          const cleanDesc = stripHtmlTags(desc).replace(/\\s+/g, ' ').trim();
+          const excerpt = cleanDesc.slice(0, 220) + (cleanDesc.length > 220 ? '...' : '');
+          const readTime = estimateReadingTime(cleanDesc);
+
+          allArticles.push({ title, link, pubDate, excerpt, fullText: cleanDesc, readTime });
+        });
+
+        renderArticleList(allArticles);
+        document.getElementById('articleCountLabel').innerText = `Showing ${allArticles.length} dispatches from TechExpose`;
+      } catch (err) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding: 40px; background:var(--surface); border-radius:var(--radius); border:1px solid var(--surface-border);">
+            <p style="color:var(--text-muted); margin-bottom:14px;">Articles are published directly on the TechExpose Blogger publication.</p>
+            <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener" class="btn btn-primary">Browse All on Blogspot ↗</a>
+          </div>
+        `;
+      }
+    }
+
+    function renderArticleList(articles) {
+      const container = document.getElementById('fullArticlesFeed');
+      if (articles.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 30px; color:var(--text-dim);">No articles matched your search.</div>`;
+        return;
+      }
+
+      container.innerHTML = articles.map(art => `
+        <div class="article-card article-card-full">
+          <div class="article-meta">
+            <span>📅 ${formatPubDate(art.pubDate)}</span>
+            <span style="color:var(--cyan)">⏱️ ${art.readTime}</span>
+          </div>
+          <h3 class="article-title"><a href="${art.link}" target="_blank" rel="noopener">${art.title}</a></h3>
+          <p class="article-excerpt">${art.excerpt}</p>
+          <a href="${art.link}" target="_blank" rel="noopener" class="article-read-btn">Read full article on Blogspot →</a>
+        </div>
+      `).join('');
+    }
+
+    function searchArticles() {
+      const q = document.getElementById('articleSearch').value.toLowerCase().trim();
+      const filtered = allArticles.filter(a =>
+        a.title.toLowerCase().includes(q) || a.fullText.toLowerCase().includes(q)
+      );
+      renderArticleList(filtered);
+    }
+
+    loadFullFeed();
+  </script>
+</body>
+</html>
