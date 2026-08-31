@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechExpose — Tools, Tips & Insights by Aravind</title>
+  <meta name="description" content="Practical web apps, tech tips, finance insights, and life hacks to save you time and money — by Aravind." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="TechExpose — Tools, Tips & Insights by Aravind" />
+  <meta property="og:description" content="Practical web apps, tech insights, finance tips, and life hacks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aravinds257.github.io" />
+
+  <!-- Google AdSense — Replace ca-pub-XXXXXXXXXX with your real publisher ID after approval -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --accent: #6c63ff;
+      --accent2: #00c9a7;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #2d3148;
+      --radius: 12px;
+      --max-w: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      font-size: 0.8rem;
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight { color: var(--accent); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+    .hero-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    /* ── SECTION ── */
+    section { max-width: var(--max-w); margin: 0 auto; padding: 60px 24px; }
+    .section-label {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 36px; }
+
+    /* ── AD SLOT ── */
+    .ad-slot {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 0 auto 48px;
+      max-width: var(--max-w);
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* ── APPS GRID ── */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .app-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .app-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .app-name { font-weight: 700; font-size: 1rem; }
+    .app-desc { color: var(--muted); font-size: 0.875rem; flex: 1; }
+    .app-footer { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .tag {
+      background: var(--surface2);
+      color: var(--accent2);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+    .app-link {
+      margin-left: auto;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .app-link:hover { text-decoration: underline; }
+
+    /* ── BLOG GRID ── */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .post-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+    .post-date { font-size: 0.78rem; color: var(--muted); }
+    .post-title { font-weight: 700; font-size: 1rem; line-height: 1.4; }
+    .post-title a { color: var(--text); }
+    .post-title a:hover { color: var(--accent); text-decoration: none; }
+    .post-excerpt { color: var(--muted); font-size: 0.85rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .read-more { font-size: 0.82rem; color: var(--accent2); font-weight: 600; }
+    .read-more:hover { text-decoration: underline; }
+
+    .blog-loading { color: var(--muted); text-align: center; padding: 40px 0; }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0 24px; }
+
+    /* ── FOOTER PAGES ── */
+    #about, #contact, #privacy {
+      max-width: 700px;
+    }
+    #about p, #contact p, #privacy p, #privacy ul {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    #privacy ul { padding-left: 20px; }
+    #privacy ul li { margin-bottom: 6px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--muted); margin: 0 8px; }
+    footer a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 50px 16px 40px; }
+      section { padding: 40px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">Tech<span>Expose</span></div>
+    <div class="nav-links">
+      <a href="#apps">Apps</a>
+      <a href="#blog">Articles</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🚀 Tools · Tips · Finance · Life Hacks</div>
+    <h1>Save Time. Save Money.<br><span class="highlight">Work Smarter.</span></h1>
+    <p>Practical web apps, tech insights, finance tips, and real-world hacks — built and shared by a Java backend dev based in London.</p>
+    <div class="hero-links">
+      <a href="#apps" class="btn btn-primary">Explore Apps</a>
+      <a href="#blog" class="btn btn-outline">Read Articles</a>
+      <a href="https://github.com/aravinds257" target="_blank" rel="noopener" class="btn btn-outline">GitHub →</a>
+    </div>
+  </div>
+
+  <!-- AD SLOT 1 -->
+  <div class="ad-slot" style="max-width:var(--max-w); margin: 0 auto 0; padding: 18px 24px;">
+    📢 Advertisement — <em>AdSense ad will appear here after approval</em>
+    <!-- After AdSense approval, replace above line with:
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+
+  <hr class="divider" style="margin-top:40px;" />
+
+  <!-- APPS SECTION -->
+  <section id="apps">
+    <div class="section-label">🛠 Web Apps</div>
+    <div class="section-title">Tools I've Built</div>
+    <p class="section-desc">Practical tools built for myself, family, and colleagues — now open for everyone to use.</p>
+
+    <div class="apps-grid">
+
+      <div class="app-card">
+        <div class="app-icon">🔄</div>
+        <div class="app-name">Shiftly</div>
+        <div class="app-desc">A shift scheduling and management tool to help you organise and track work shifts without the hassle.</div>
+        <div class="app-footer">
+          <span class="tag">Productivity</span>
+          <span class="tag">2026</span>
+          <a class="app-link" href="https://aravinds257.github.io/shiftly" target="_blank" rel="noopener">Open App →</a>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">📋</div>
+        <div class="app-name">Facebook Tools</div>
+        <div class="app-desc">A collection of useful tools and utilities to help you manage and analyse Facebook-related tasks more efficiently.</div>
+        <div class="app-footer">
+          <span class="tag">Social</span>
+          <span class="tag">2026</span>
+          <a class="app-link" href="https://aravinds257.github.io/FacebookTools" target="_blank" rel="noopener">Open App →</a>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">🏠</div>
+        <div class="app-name">Property Radar</div>
+        <div class="app-desc">A property search and analysis tool to help you track, compare, and evaluate properties — perfect for buyers and renters.</div>
+        <div class="app-footer">
+          <span class="tag">Finance</span>
+          <span class="tag">Real Estate</span>
+          <span class="tag">2026</span>
+          <a class="app-link" href="https://aravinds257.github.io/PropertyRadar" target="_blank" rel="noopener">Open App →</a>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">📅</div>
+        <div class="app-name">Deputy Schedule Watcher</div>
+        <div class="app-desc">Monitor and track your Deputy work schedules — never miss a shift or an update again.</div>
+        <div class="app-footer">
+          <span class="tag">Productivity</span>
+          <span class="tag">2026</span>
+          <a class="app-link" href="https://aravinds257.github.io/deputy-schedule-watcher" target="_blank" rel="noopener">Open App →</a>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">💧</div>
+        <div class="app-name">AquaDrop</div>
+        <div class="app-desc">Track your daily water intake and stay hydrated with smart reminders and progress tracking.</div>
+        <div class="app-footer">
+          <span class="tag">Health</span>
+          <span class="tag">2026</span>
+          <a class="app-link" href="https://aravinds257.github.io/aquadrop-app" target="_blank" rel="noopener">Open App →</a>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">🛂</div>
+        <div class="app-name">Schengen Visa PDF Editor</div>
+        <div class="app-desc">Fill and edit Schengen visa application forms as PDFs directly in your browser — no software needed.</div>
+        <div class="app-footer">
+          <span class="tag">Travel</span>
+          <span class="tag">Productivity</span>
+          <span class="tag">2026</span>
+          <a class="app-link" href="https://aravinds257.github.io/schengen-visa-pdf-editor" target="_blank" rel="noopener">Open App →</a>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">📊</div>
+        <div class="app-name">WealthPlan</div>
+        <div class="app-desc">A personal finance planning tool to help you map out your financial goals, savings, and investment targets.</div>
+        <div class="app-footer">
+          <span class="tag">Finance</span>
+          <span class="tag">Investment</span>
+          <a class="app-link" href="https://github.com/aravinds257/WealthPlan" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">🚗</div>
+        <div class="app-name">Learn UK Driving</div>
+        <div class="app-desc">Study UK driving rules, theory test tips, and road guidance — all in one place to help you pass first time.</div>
+        <div class="app-footer">
+          <span class="tag">Education</span>
+          <span class="tag">UK</span>
+          <a class="app-link" href="https://aravinds257.github.io/LearnUKDriving" target="_blank" rel="noopener">Open App →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AD SLOT 2 -->
+  <div class="ad-slot" style="max-width:var(--max-w); margin: 0 auto;">
+    📢 Advertisement — <em>AdSense ad will appear here after approval</em>
+    <!-- After AdSense approval, replace above line with:
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+  </div>
+
+  <hr class="divider" />
+
+  <!-- BLOG SECTION -->
+  <section id="blog">
+    <div class="section-label">✍️ Articles</div>
+    <div class="section-title">Latest from TechExpose Blog</div>
+    <p class="section-desc">Tech tips, finance insights, AI tools, and money-saving hacks — straight from the blog.</p>
+    <div class="blog-grid" id="blog-grid">
+      <p class="blog-loading">Loading latest articles…</p>
+    </div>
+    <div style="text-align:center; margin-top:28px;">
+      <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener" class="btn btn-outline">View All Articles →</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">👤 About</div>
+    <div class="section-title">About TechExpose</div>
+    <p>Hi, I'm <strong>Aravind</strong> — a Java Backend Developer based in London, working with technologies like Nifi and Kafka at Goldman Sachs.</p>
+    <p>Outside of work, I build practical web apps for myself, my family, and colleagues — tools that genuinely solve real problems. I also write articles on tech, finance, AI tools, and life hacks that save time and money.</p>
+    <p>TechExpose is my personal space to share everything I build and learn. The goal is simple: help people <strong>save time, save money, and make smarter decisions</strong>.</p>
+    <p style="margin-top:16px;">
+      <a href="https://github.com/aravinds257" target="_blank" rel="noopener" class="btn btn-outline" style="display:inline-flex;">GitHub Profile →</a>
+    </p>
+    <p style="margin-top: 12px; font-size: 0.82rem; color: var(--muted);">
+      <em>⚠️ Finance-related content on this site is for informational purposes only and does not constitute financial advice. Always do your own research before making any investment decisions.</em>
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">📬 Contact</div>
+    <div class="section-title">Get in Touch</div>
+    <p>Have a question, suggestion, or want to collaborate? Reach out via any of the channels below.</p>
+    <p>
+      <strong>GitHub:</strong> <a href="https://github.com/aravinds257" target="_blank" rel="noopener">github.com/aravinds257</a>
+    </p>
+    <p>
+      <strong>Blog:</strong> <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener">techexpose257.blogspot.com</a>
+    </p>
+    <p style="color: var(--muted); font-size: 0.875rem; margin-top: 16px;">Response times may vary. I'm usually available on weekends.</p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PRIVACY POLICY -->
+  <section id="privacy">
+    <div class="section-label">🔒 Privacy Policy</div>
+    <div class="section-title">Privacy Policy</div>
+    <p><em>Last updated: August 2026</em></p>
+
+    <p>TechExpose ("this site") is operated by Aravind. This page informs visitors about our policies regarding the collection, use, and disclosure of information.</p>
+
+    <p><strong>Information Collection</strong></p>
+    <p>This site does not directly collect personally identifiable information. However, third-party services used on this site may collect data as described below.</p>
+
+    <p><strong>Google AdSense</strong></p>
+    <p>This site uses Google AdSense to display advertisements. Google AdSense uses cookies to serve ads based on a user's prior visits to this website or other websites. You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</p>
+
+    <p><strong>Cookies</strong></p>
+    <p>Cookies are files with a small amount of data that may include an anonymous unique identifier. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site. You can instruct your browser to refuse all cookies or indicate when a cookie is being sent.</p>
+
+    <p><strong>Third-Party Links</strong></p>
+    <p>This site links to external websites. We have no control over the content and practices of these sites and cannot accept responsibility for their respective privacy policies.</p>
+
+    <p><strong>Changes to This Policy</strong></p>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated revision date.</p>
+
+    <p><strong>Contact</strong></p>
+    <p>If you have any questions about this Privacy Policy, please <a href="#contact">contact us</a>.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener">Blog</a>
+      <a href="https://github.com/aravinds257" target="_blank" rel="noopener">GitHub</a>
+    </p>
+    <p style="margin-top: 10px;">© 2026 TechExpose · Built by Aravind · London, UK</p>
+  </footer>
+
+  <!-- BLOG RSS LOADER -->
+  <script>
+    const BLOG_RSS_URL = 'https://www.blogger.com/feeds/377092549844514951/posts/default?alt=rss&max-results=6';
+    const CORS_PROXY  = 'https://api.allorigins.win/get?url=';
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    async function loadBlogPosts() {
+      const grid = document.getElementById('blog-grid');
+      try {
+        const res  = await fetch(CORS_PROXY + encodeURIComponent(BLOG_RSS_URL));
+        const data = await res.json();
+        const parser = new DOMParser();
+        const xml    = parser.parseFromString(data.contents, 'text/xml');
+        const items  = xml.querySelectorAll('item');
+
+        if (!items.length) throw new Error('No posts found');
+
+        grid.innerHTML = '';
+        items.forEach(item => {
+          const title   = item.querySelector('title')?.textContent || 'Untitled';
+          const link    = item.querySelector('link')?.textContent || '#';
+          const date    = item.querySelector('pubDate')?.textContent || '';
+          const desc    = item.querySelector('description')?.textContent || '';
+          const excerpt = stripHtml(desc).trim().slice(0, 160) + '…';
+
+          const card = document.createElement('div');
+          card.className = 'post-card';
+          card.innerHTML = `
+            <div class="post-date">${formatDate(date)}</div>
+            <div class="post-title"><a href="${link}" target="_blank" rel="noopener">${title}</a></div>
+            <div class="post-excerpt">${excerpt}</div>
+            <a class="read-more" href="${link}" target="_blank" rel="noopener">Read more →</a>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        grid.innerHTML = `
+          <p class="blog-loading">
+            Could not load articles automatically.
+            <a href="https://techexpose257.blogspot.com" target="_blank" rel="noopener" style="color:var(--accent2);">Visit the blog directly →</a>
+          </p>`;
+      }
+    }
+
+    loadBlogPosts();
+  </script>
+</body>
+</html>
